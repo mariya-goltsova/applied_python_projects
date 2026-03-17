@@ -6,3 +6,10 @@ python-jose
 passlib[bcrypt]
 redis
 pydantic
+pytest
+pytest-cov
+httpx
+pytest-mock
+coverage
+locust
+pytest-asyncio

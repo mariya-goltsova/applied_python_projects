@@ -1,3 +1,5 @@
+docker compose run --rm -e REDIS_HOST=redis api pytest tests/ -vv -s
+
 # URL Shortener API
 
 API-сервис для сокращения ссылок, получения статистики и управления ими.

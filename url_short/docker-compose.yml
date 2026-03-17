@@ -21,3 +21,22 @@ services:
     depends_on:
       - postgres
       - redis
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/shortener
+      - REDIS_HOST=redis
+
+  locust:
+    build: .
+    depends_on:
+      - api
+    ports:
+      - "8089:8089"  # веб-интерфейс Locust наружу
+    command: >
+      sh -c "locust -f tests/locustfile.py --host=http://api:8000 --web-host=0.0.0.0"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - .:/app
